@@ -1,13 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Scroll Pop-up Reveal untuk semua <section> (kecuali .hero)
+    // 1. Scroll Pop-up Reveal berulang (atas & bawah)
     const revealSections = document.querySelectorAll("main > section:not(.hero)");
 
     if (revealSections.length > 0) {
-        const sectionObserver = new IntersectionObserver((entries, observer) => {
+        const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
+                } else {
+                    entry.target.classList.remove("is-visible");
                 }
             });
         }, {
