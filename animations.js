@@ -1,19 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Scroll Pop-up Reveal berulang (atas & bawah)
+    // 1. Scroll Pop-up Reveal anti-mantul (muncul di 15% layar, hilang kalau benar-benar keluar)
     const revealSections = document.querySelectorAll("main > section:not(.hero)");
 
     if (revealSections.length > 0) {
         const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
                     entry.target.classList.add("is-visible");
-                } else {
+                } else if (!entry.isIntersecting) {
                     entry.target.classList.remove("is-visible");
                 }
             });
         }, {
-            threshold: 0.1,
-            rootMargin: "0px 0px -30px 0px"
+            threshold: [0, 0.15]
         });
 
         revealSections.forEach(section => sectionObserver.observe(section));
