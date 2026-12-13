@@ -1238,3 +1238,103 @@ footer {
    CURRENTLY PLAYING - COVER 1:1
    (sudah digabung ke aturan awal .currently-playing img)
 ========================= */
+
+/* =========================
+   ANIMATIONS & INTERACTIVE HERO
+========================= */
+
+/* 1. Emoji Lambaian Tangan */
+.wave-emoji {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    cursor: pointer;
+    animation: wave-hand 1.8s ease-in-out 0.4s 1;
+}
+
+.wave-emoji:hover,
+.wave-emoji.waving {
+    animation: wave-hand 1.2s ease-in-out;
+}
+
+@keyframes wave-hand {
+    0%   { transform: rotate(0deg); }
+    15%  { transform: rotate(18deg); }
+    30%  { transform: rotate(-10deg); }
+    45%  { transform: rotate(16deg); }
+    60%  { transform: rotate(-6deg); }
+    75%  { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* 2. Hero Entrance (Muncul bertahap saat web dibuka) */
+.hero .greeting,
+.hero h2,
+.hero .hero-text,
+.hero .hero-buttons {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hero-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero .greeting     { animation-delay: 0.05s; }
+.hero h2            { animation-delay: 0.18s; }
+.hero .hero-text    { animation-delay: 0.32s; }
+.hero .hero-buttons { animation-delay: 0.46s; }
+
+@keyframes hero-pop {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Interactive Strike-through Text */
+.strike-swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    user-select: none;
+}
+
+.strike-swap:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.strike-swap .old-word {
+    text-decoration: line-through;
+    color: var(--text-light);
+    font-size: 0.92em;
+}
+
+.strike-swap .new-word {
+    color: var(--accent);
+    font-weight: bold;
+    display: inline-block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.strike-swap.switching .new-word {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+/* 4. Scroll Pop-up Reveal untuk Section di bawah */
+main > section:not(.hero) {
+    opacity: 0.15;
+    transform: translateY(32px) scale(0.98);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+main > section:not(.hero).is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
